@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c3a08d4_980d87ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2020-09-30T21:48:44Z",
+      "side": 1,
+      "message": "This repository mirrors the https://android.googlesource.com/device/generic/goldfish-opengl/ repository and doesn\u0027t accept any CLs.\n\nCould you please upload the change to https://android-review.googlesource.com/? Thanks!",
+      "revId": "4b18053d54987324b93870c34d275526035cfc44",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
