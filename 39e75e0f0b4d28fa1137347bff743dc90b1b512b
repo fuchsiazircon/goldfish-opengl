@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6190c13_b682c21b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2021-04-27T20:13:58Z",
+      "side": 1,
+      "message": "This repository mirrors upstream master branch of http://android.googlesource.com/device/generic/goldfish-opengl and doesn\u0027t accept any changes. Could you please create a CL there instead?\n",
+      "revId": "39e75e0f0b4d28fa1137347bff743dc90b1b512b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
