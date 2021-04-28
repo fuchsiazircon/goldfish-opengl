@@ -16,6 +16,23 @@
       "message": "This repository mirrors upstream master branch of http://android.googlesource.com/device/generic/goldfish-opengl and doesn\u0027t accept any changes. Could you please create a CL there instead?\n",
       "revId": "39e75e0f0b4d28fa1137347bff743dc90b1b512b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3b8129_f2825879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2021-04-28T18:43:42Z",
+      "side": 1,
+      "message": "We don\u0027t want to remove support for VK_EXTERNAL_MEMORY_HANDLE_TYPE_TEMP_ZIRCON_VMO_BIT_FUCHSIA until all prebuilt binaries using it have been removed, in 12ish weeks or so. But it will be good to have this patch once that\u0027s done.",
+      "revId": "39e75e0f0b4d28fa1137347bff743dc90b1b512b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
