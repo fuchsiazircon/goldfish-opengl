@@ -33,6 +33,23 @@
       "message": "We don\u0027t want to remove support for VK_EXTERNAL_MEMORY_HANDLE_TYPE_TEMP_ZIRCON_VMO_BIT_FUCHSIA until all prebuilt binaries using it have been removed, in 12ish weeks or so. But it will be good to have this patch once that\u0027s done.",
       "revId": "39e75e0f0b4d28fa1137347bff743dc90b1b512b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "205822ac_8d203cc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2021-04-29T20:11:56Z",
+      "side": 1,
+      "message": "We have landed and rolled the updated change in Android goldfish-opengl repository:\n\nhttps://android-review.googlesource.com/c/device/generic/goldfish-opengl/+/1690215\n\nCould we abandon this change now?",
+      "revId": "39e75e0f0b4d28fa1137347bff743dc90b1b512b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
