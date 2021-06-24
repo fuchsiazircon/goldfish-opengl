@@ -16,6 +16,24 @@
       "message": "The code looks good to me but this repository mirrors upstream master branch of http://android.googlesource.com/device/generic/goldfish-opengl and doesn\u0027t accept any changes. Could you please create a CL there instead?\n\n",
       "revId": "96f360c40a57faee284139b30738862b3d173b5b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea92d787_82aa105b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 55644
+      },
+      "writtenOn": "2021-06-24T19:19:09Z",
+      "side": 1,
+      "message": "Ok, thank you! I\u0027ll create a CL in that repo.\nDoes the repo that you referred have a review process as well?\nIf I use `git push origin HEAD:refs/for/main`, will that create a Gerrit review in that repo?",
+      "parentUuid": "1bc22cfb_9eb25c58",
+      "revId": "96f360c40a57faee284139b30738862b3d173b5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
