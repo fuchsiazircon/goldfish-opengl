@@ -34,6 +34,24 @@
       "parentUuid": "1bc22cfb_9eb25c58",
       "revId": "96f360c40a57faee284139b30738862b3d173b5b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3c904f_0e095ab5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2021-06-24T19:51:09Z",
+      "side": 1,
+      "message": "It will create a CL in android-review.googlesource.com gerrit. You can run the following commands:\n\ngit remote add aosp https://android.googlesource.com/device/generic/goldfish-opengl\ngit push aosp HEAD:refs/for/master",
+      "parentUuid": "ea92d787_82aa105b",
+      "revId": "96f360c40a57faee284139b30738862b3d173b5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
