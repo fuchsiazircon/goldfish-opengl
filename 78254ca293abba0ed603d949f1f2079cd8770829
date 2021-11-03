@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d19cd46_e6ca214e",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-11-03T16:58:22Z",
+      "side": 1,
+      "message": ":facepalm:",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 3
+      },
+      "revId": "78254ca293abba0ed603d949f1f2079cd8770829",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
