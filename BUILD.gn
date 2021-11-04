@@ -122,6 +122,7 @@ shared_library("libvulkan_goldfish") {
   cflags_c = [
     "-Wno-missing-field-initializers",
     "-Wno-newline-eof",
+    "-Wno-strict-prototypes",
     "-Wno-unused-function",
     "-Wno-unused-value",
     "-Wno-unused-variable",
