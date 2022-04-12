@@ -121,9 +121,9 @@ shared_library("libvulkan_goldfish") {
   cflags = [ "-Wextra-semi" ]
 
   cflags_c = [
-    "-Wstrict-prototypes",
     "-Wno-missing-field-initializers",
     "-Wno-newline-eof",
+    "-Wno-strict-prototypes",
     "-Wno-unused-function",
     "-Wno-unused-value",
     "-Wno-unused-variable",
