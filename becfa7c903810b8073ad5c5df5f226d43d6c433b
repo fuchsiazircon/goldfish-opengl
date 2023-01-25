@@ -51,6 +51,24 @@
       "parentUuid": "4f71a49d_79f28ff3",
       "revId": "becfa7c903810b8073ad5c5df5f226d43d6c433b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0623b420_4985a431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2023-01-25T21:06:49Z",
+      "side": 1,
+      "message": "Uploaded to aosp/2401870; will roll that CL into fuchsia.git once it is merged, and we can abandon this change.",
+      "parentUuid": "30d0ec28_da57b67c",
+      "revId": "becfa7c903810b8073ad5c5df5f226d43d6c433b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
