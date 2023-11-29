@@ -29,7 +29,7 @@
 #include "services/service_connector.h"
 
 #define GET_STATUS_SAFE(result, member) \
-    ((result).ok() ? ((result).Unwrap()->member) : ZX_OK)
+    ((result).ok() ? ((result)->member) : ZX_OK)
 
 constexpr size_t kReadSize = 512 * 1024;
 constexpr size_t kWriteOffset = kReadSize;
@@ -72,30 +72,44 @@ QemuPipeStream::~QemuPipeStream()
 
 int QemuPipeStream::connect(void)
 {
-    zx::channel channel(GetConnectToServiceFunction()(QEMU_PIPE_PATH));
-    if (!channel) {
-        ALOGE("%s: failed to get service handle for " QEMU_PIPE_PATH,
+    fidl::ClientEnd<fuchsia_hardware_goldfish::Controller> controller_channel{
+        zx::channel(GetConnectToServiceFunction()(QEMU_PIPE_PATH))};
+    if (!controller_channel) {
+        ALOGE("%s: failed to open " QEMU_PIPE_PATH,
               __FUNCTION__);
+        return -1;
+    }
+    fidl::WireSyncClient controller(std::move(controller_channel));
+    zx::result pipe_device_ends =
+        fidl::CreateEndpoints<fuchsia_hardware_goldfish::PipeDevice>();
+    if (pipe_device_ends.is_error()) {
+        ALOGE("%s: zx_channel_create failed: %s", __FUNCTION__, pipe_device_ends.status_string());
+        return -1;
+    }
+
+    if (fidl::Status result = controller->OpenSession(std::move(pipe_device_ends->server));
+        !result.ok()) {
+        ALOGE("%s: failed to open session: %s", __FUNCTION__, result.status_string());
         return -1;
     }
 
     m_device = std::make_unique<
-        llcpp::fuchsia::hardware::goldfish::PipeDevice::SyncClient>(
-        std::move(channel));
+        fidl::WireSyncClient<fuchsia_hardware_goldfish::PipeDevice>>(
+        std::move(pipe_device_ends->client));
 
-    zx::channel pipe_client, pipe_server;
-    zx_status_t status = zx::channel::create(0, &pipe_server, &pipe_client);
-    if (status != ZX_OK) {
-        ALOGE("zx::channel::create failed: %d", status);
+    auto pipe_ends =
+        fidl::CreateEndpoints<::fuchsia_hardware_goldfish::Pipe>();
+    if (!pipe_ends.is_ok()) {
+        ALOGE("zx::channel::create failed: %d", pipe_ends.status_value());
         return ZX_HANDLE_INVALID;
     }
-    m_device->OpenPipe(std::move(pipe_server));
+    (*m_device)->OpenPipe(std::move(pipe_ends->server));
     m_pipe =
-        std::make_unique<llcpp::fuchsia::hardware::goldfish::Pipe::SyncClient>(
-            std::move(pipe_client));
+        fidl::WireSyncClient<fuchsia_hardware_goldfish::Pipe>(
+            std::move(pipe_ends->client));
 
     zx::event event;
-    status = zx::event::create(0, &event);
+    zx_status_t status = zx::event::create(0, &event);
     if (status != ZX_OK) {
         ALOGE("%s: failed to create event: %d", __FUNCTION__, status);
         return -1;
@@ -130,7 +144,7 @@ int QemuPipeStream::connect(void)
 
     {
         auto result = m_pipe->Write(len + 1, 0);
-        if (!result.ok() || result.Unwrap()->res != ZX_OK) {
+        if (!result.ok() || result->res != ZX_OK) {
             ALOGD("%s: connecting to pipe service failed: %d:%d", __FUNCTION__,
                   result.status(), GET_STATUS_SAFE(result, res));
             return -1;
@@ -165,7 +179,7 @@ void *QemuPipeStream::allocBuffer(size_t minSize)
 
     {
         auto result = m_pipe->SetBufferSize(allocSize);
-        if (!result.ok() || result.Unwrap()->res != ZX_OK) {
+        if (!result.ok() || result->res != ZX_OK) {
             ALOGE("%s: failed to get buffer: %d:%d", __FUNCTION__,
                   result.status(), GET_STATUS_SAFE(result, res));
             return nullptr;
@@ -175,12 +189,12 @@ void *QemuPipeStream::allocBuffer(size_t minSize)
     zx::vmo vmo;
     {
         auto result = m_pipe->GetBuffer();
-        if (!result.ok() || result.Unwrap()->res != ZX_OK) {
+        if (!result.ok() || result->res != ZX_OK) {
             ALOGE("%s: failed to get buffer: %d:%d", __FUNCTION__,
                   result.status(), GET_STATUS_SAFE(result, res));
             return nullptr;
         }
-        vmo = std::move(result.Unwrap()->vmo);
+        vmo = std::move(result->vmo);
     }
 
     zx_vaddr_t mapped_addr;
@@ -203,7 +217,7 @@ int QemuPipeStream::commitBuffer(size_t size)
     if (size == 0) return 0;
 
     auto result = m_pipe->DoCall(size, kWriteOffset, 0, 0);
-    if (!result.ok() || result.Unwrap()->res != ZX_OK) {
+    if (!result.ok() || result->res != ZX_OK) {
         ALOGD("%s: Pipe call failed: %d:%d", __FUNCTION__, result.status(),
               GET_STATUS_SAFE(result, res));
         return -1;
@@ -268,8 +282,8 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t size, void 
     }
 
     // Updated buffered read size.
-    if (result.Unwrap()->actual) {
-        m_read = m_readLeft = result.Unwrap()->actual;
+    if (result->actual) {
+        m_read = m_readLeft = result->actual;
     }
 
     // Consume buffered read and read more if neccessary.
@@ -291,26 +305,26 @@ const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t size, void 
             return nullptr;
         }
 
-        if (result.Unwrap()->actual) {
-            m_read = m_readLeft = result.Unwrap()->actual;
+        if (result->actual) {
+            m_read = m_readLeft = result->actual;
             continue;
         }
-        if (result.Unwrap()->res != ZX_ERR_SHOULD_WAIT) {
+        if (result->res != ZX_ERR_SHOULD_WAIT) {
             ALOGD("%s: Error reading from pipe: %d", __FUNCTION__,
-                  result.Unwrap()->res);
+                  result->res);
             return nullptr;
         }
 
         zx_signals_t observed = ZX_SIGNAL_NONE;
         zx_status_t status = m_event.wait_one(
-            llcpp::fuchsia::hardware::goldfish::SIGNAL_READABLE |
-                llcpp::fuchsia::hardware::goldfish::SIGNAL_HANGUP,
+            fuchsia_hardware_goldfish::wire::kSignalReadable |
+                fuchsia_hardware_goldfish::wire::kSignalHangup,
             zx::time::infinite(), &observed);
         if (status != ZX_OK) {
             ALOGD("%s: wait_one failed: %d", __FUNCTION__, status);
             return nullptr;
         }
-        if (observed & llcpp::fuchsia::hardware::goldfish::SIGNAL_HANGUP) {
+        if (observed & fuchsia_hardware_goldfish::wire::kSignalHangup) {
             ALOGD("%s: Remote end hungup", __FUNCTION__);
             return nullptr;
         }

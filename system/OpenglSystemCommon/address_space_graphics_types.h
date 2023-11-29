@@ -13,9 +13,10 @@
 // limitations under the License.
 #pragma once
 
-#include "android/base/ring_buffer.h"
+#include "aemu/base/ring_buffer.h"
 
 #include <functional>
+#include <cstddef>
 
 // This file defines common types for address space graphics and provides
 // documentation.
@@ -102,6 +103,9 @@ enum asg_host_state {
 
     // Error: Something weird happened and we need to exit.
     ASG_HOST_STATE_ERROR = 3,
+
+    // Host is rendering
+    ASG_HOST_STATE_RENDERING = 4,
 };
 
 struct asg_ring_config;
@@ -124,7 +128,7 @@ struct asg_context { // ptrs into RingStorage
 // Helper function that will be common between guest and host:
 // Given ring storage and a write buffer, returns asg_context that
 // is the correct view into it.
-static struct asg_context asg_context_create(
+static inline struct asg_context asg_context_create(
     char* ring_storage,
     char* buffer,
     uint32_t buffer_size) {

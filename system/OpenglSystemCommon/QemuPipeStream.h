@@ -27,7 +27,7 @@
 #include <qemu_pipe_bp.h>
 
 #ifdef __Fuchsia__
-#include <fuchsia/hardware/goldfish/llcpp/fidl.h>
+#include <fidl/fuchsia.hardware.goldfish/cpp/wire.h>
 #include <lib/zx/event.h>
 #include <lib/zx/vmo.h>
 #endif
@@ -59,9 +59,9 @@ private:
     size_t m_read;
     size_t m_readLeft;
 #ifdef __Fuchsia__
-    std::unique_ptr<llcpp::fuchsia::hardware::goldfish::PipeDevice::SyncClient>
+    std::unique_ptr<::fidl::WireSyncClient<fuchsia_hardware_goldfish::PipeDevice>>
         m_device;
-    std::unique_ptr<llcpp::fuchsia::hardware::goldfish::Pipe::SyncClient>
+    ::fidl::WireSyncClient<fuchsia_hardware_goldfish::Pipe>
         m_pipe;
     zx::event m_event;
     zx::vmo m_vmo;

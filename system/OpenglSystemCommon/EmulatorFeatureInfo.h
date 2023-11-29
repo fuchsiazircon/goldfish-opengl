@@ -114,6 +114,36 @@ static const char kVulkanShaderFloat16Int8[] = "ANDROID_EMU_vulkan_shader_float1
 // Vulkan async queue submit
 static const char kVulkanAsyncQueueSubmit[] = "ANDROID_EMU_vulkan_async_queue_submit";
 
+// A flag to _not_ ignore host opengl errors (now host opengl errors are ignored by default)
+static const char kGLESUseHostError[] = "ANDROID_EMU_gles_use_host_error";
+
+// Host side tracing
+static const char kHostSideTracing[] = "ANDROID_EMU_host_side_tracing";
+
+// Make current async
+static const char kAsyncFrameCommands[] = "ANDROID_EMU_async_frame_commands";
+
+// Queue submit with commands
+static const char kVulkanQueueSubmitWithCommands[] = "ANDROID_EMU_vulkan_queue_submit_with_commands";
+//
+// Synchronized glBufferData call
+static const char kSyncBufferData[] = "ANDROID_EMU_sync_buffer_data";
+
+// Batched descriptor set update
+static const char kVulkanBatchedDescriptorSetUpdate[] = "ANDROID_EMU_vulkan_batched_descriptor_set_update";
+
+// Async QSRI
+static const char kVulkanAsyncQsri[] = "ANDROID_EMU_vulkan_async_qsri";
+
+// DMA for readback
+static const char kReadColorBufferDma[] = "ANDROID_EMU_read_color_buffer_dma";
+
+// HWC multiple display configs
+static const char kHWCMultiConfigs[] = "ANDROID_EMU_hwc_multi_configs";
+
+// Vulkan auxiliary command memory
+static const char kVulkanAuxCommandMemory[] = "ANDROID_EMU_vulkan_aux_command_memory";
+
 // Struct describing available emulator features
 struct EmulatorFeatureInfo {
 
@@ -135,7 +165,16 @@ struct EmulatorFeatureInfo {
         hasVulkanFreeMemorySync(false),
         hasVirtioGpuNativeSync(false),
         hasVulkanShaderFloat16Int8(false),
-        hasVulkanAsyncQueueSubmit(false)
+        hasVulkanAsyncQueueSubmit(false),
+        hasHostSideTracing(false),
+        hasAsyncFrameCommands(false),
+        hasVulkanQueueSubmitWithCommands(false),
+        hasVulkanBatchedDescriptorSetUpdate(false),
+        hasSyncBufferData(false),
+        hasVulkanAsyncQsri(false),
+        hasReadColorBufferDma(false),
+        hasHWCMultiConfigs(false),
+        hasVulkanAuxCommandMemory(false)
     { }
 
     SyncImpl syncImpl;
@@ -156,15 +195,23 @@ struct EmulatorFeatureInfo {
     bool hasVirtioGpuNativeSync;
     bool hasVulkanShaderFloat16Int8;
     bool hasVulkanAsyncQueueSubmit;
+    bool hasHostSideTracing;
+    bool hasAsyncFrameCommands;
+    bool hasVulkanQueueSubmitWithCommands;
+    bool hasVulkanBatchedDescriptorSetUpdate;
+    bool hasSyncBufferData;
+    bool hasVulkanAsyncQsri;
+    bool hasReadColorBufferDma;
+    bool hasHWCMultiConfigs;
+    bool hasVulkanAuxCommandMemory; // This feature tracks if vulkan command buffers should be stored in an auxiliary shared memory
 };
 
 enum HostConnectionType {
     HOST_CONNECTION_TCP = 0,
     HOST_CONNECTION_QEMU_PIPE = 1,
-    HOST_CONNECTION_VIRTIO_GPU = 2,
-    HOST_CONNECTION_ADDRESS_SPACE = 3,
-    HOST_CONNECTION_VIRTIO_GPU_PIPE = 4,
-    HOST_CONNECTION_VIRTIO_GPU_ADDRESS_SPACE = 5,
+    HOST_CONNECTION_ADDRESS_SPACE = 2,
+    HOST_CONNECTION_VIRTIO_GPU_PIPE = 3,
+    HOST_CONNECTION_VIRTIO_GPU_ADDRESS_SPACE = 4,
 };
 
 enum GrallocType {
