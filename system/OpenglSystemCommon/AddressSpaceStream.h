@@ -17,14 +17,17 @@
 #define __ADDRESS_SPACE_STREAM_H
 
 #include "IOStream.h"
-
+#include "VirtGpu.h"
 #include "address_space_graphics_types.h"
+#include "aemu/base/AndroidHealthMonitor.h"
 #include "goldfish_address_space.h"
+
+using android::base::guest::HealthMonitor;
 
 class AddressSpaceStream;
 
-AddressSpaceStream* createAddressSpaceStream(size_t bufSize);
-AddressSpaceStream* createVirtioGpuAddressSpaceStream(size_t bufSize);
+AddressSpaceStream* createAddressSpaceStream(size_t bufSize, HealthMonitor<>* healthMonitor);
+AddressSpaceStream* createVirtioGpuAddressSpaceStream(HealthMonitor<>* healthMonitor);
 
 class AddressSpaceStream : public IOStream {
 public:
@@ -34,8 +37,8 @@ public:
         struct asg_context context,
         uint64_t ringOffset,
         uint64_t writeBufferOffset,
-        bool virtioMode,
-        struct address_space_ops ops);
+        struct address_space_ops ops,
+        HealthMonitor<>* healthMonitor);
     ~AddressSpaceStream();
 
     virtual size_t idealAllocSize(size_t len);
@@ -44,15 +47,15 @@ public:
     virtual const unsigned char *readFully( void *buf, size_t len);
     virtual const unsigned char *read( void *buf, size_t *inout_len);
     virtual int writeFully(const void *buf, size_t len);
+    virtual int writeFullyAsync(const void *buf, size_t len);
     virtual const unsigned char *commitBufferAndReadFully(size_t size, void *buf, size_t len);
 
-    int getRendernodeFd() const {
-#if defined(__Fuchsia__)
-        return -1;
-#else
-        if (!m_virtioMode) return -1;
-        return m_handle;
-#endif
+    void setMapping(VirtGpuBlobMappingPtr mapping) {
+        m_mapping = mapping;
+    }
+
+    void setResourceId(uint32_t id) {
+        m_resourceId = id;
     }
 
 private:
@@ -66,7 +69,10 @@ private:
     void ensureType3Finished();
     int type1Write(uint32_t offset, size_t size);
 
-    bool m_virtioMode;
+    void backoff();
+    void resetBackoff();
+
+    VirtGpuBlobMappingPtr m_mapping = nullptr;
     struct address_space_ops m_ops;
 
     unsigned char* m_tmpBuf;
@@ -93,6 +99,14 @@ private:
 
     uint32_t m_notifs;
     uint32_t m_written;
+
+    uint64_t m_backoffIters;
+    uint64_t m_backoffFactor;
+
+    size_t m_ringStorageSize;
+    uint32_t m_resourceId = 0;
+
+    HealthMonitor<>* m_healthMonitor;
 };
 
 #endif

@@ -20,18 +20,23 @@
 #include "IOStream.h"
 #include "renderControl_enc.h"
 #include "ChecksumCalculator.h"
+#ifdef __Fuchsia__
+struct goldfish_dma_context;
+#else
 #include "goldfish_dma.h"
+#endif
 
 #include <cutils/native_handle.h>
 
-#ifdef GOLDFISH_VULKAN
+#ifdef GFXSTREAM
 #include <mutex>
 #else
 #include <utils/threads.h>
 #endif
 
 #include <memory>
-#include <string>
+#include <optional>
+#include <cstring>
 
 class GLEncoder;
 struct gl_client_context_t;
@@ -65,6 +70,17 @@ public:
         return m_featureInfo.hasYUVCache; }
     bool hasAsyncUnmapBuffer() const {
         return m_featureInfo.hasAsyncUnmapBuffer; }
+    bool hasHostSideTracing() const {
+        return m_featureInfo.hasHostSideTracing;
+    }
+    bool hasAsyncFrameCommands() const {
+        return m_featureInfo.hasAsyncFrameCommands;
+    }
+    bool hasSyncBufferData() const {
+        return m_featureInfo.hasSyncBufferData; }
+    bool hasHWCMultiConfigs() const {
+        return m_featureInfo.hasHWCMultiConfigs;
+    }
     DmaImpl getDmaVersion() const { return m_featureInfo.dmaImpl; }
     void bindDmaContext(struct goldfish_dma_context* cxt) { m_dmaCxt = cxt; }
     void bindDmaDirectly(void* dmaPtr, uint64_t dmaPhysAddr) {
@@ -73,7 +89,9 @@ public:
     }
     virtual uint64_t lockAndWriteDma(void* data, uint32_t size) {
         if (m_dmaPtr && m_dmaPhysAddr) {
-            memcpy(m_dmaPtr, data, size);
+            if (data != m_dmaPtr) {
+                memcpy(m_dmaPtr, data, size);
+            }
             return m_dmaPhysAddr;
         } else if (m_dmaCxt) {
             return writeGoldfishDma(data, size, m_dmaCxt);
@@ -98,6 +116,10 @@ public:
 private:
     static uint64_t writeGoldfishDma(void* data, uint32_t size,
                                      struct goldfish_dma_context* dmaCxt) {
+#ifdef __Fuchsia__
+        ALOGE("%s Not implemented!", __FUNCTION__);
+        return 0u;
+#else
         ALOGV("%s(data=%p, size=%u): call", __func__, data, size);
 
         goldfish_dma_write(dmaCxt, data, size);
@@ -105,6 +127,7 @@ private:
 
         ALOGV("%s: paddr=0x%llx", __func__, (unsigned long long)paddr);
         return paddr;
+#endif
     }
 
     EmulatorFeatureInfo m_featureInfo;
@@ -117,9 +140,13 @@ private:
 class Gralloc {
 public:
     virtual uint32_t createColorBuffer(
-        ExtendedRCEncoderContext* rcEnc, int width, int height, uint32_t glformat);
+        ExtendedRCEncoderContext* rcEnc, int width, int height, uint32_t glformat) = 0;
     virtual uint32_t getHostHandle(native_handle_t const* handle) = 0;
     virtual int getFormat(native_handle_t const* handle) = 0;
+    virtual uint32_t getFormatDrmFourcc(native_handle_t const* /*handle*/) {
+        // Equal to DRM_FORMAT_INVALID -- see <drm_fourcc.h>
+        return 0;
+    }
     virtual size_t getAllocatedSize(native_handle_t const* handle) = 0;
     virtual ~Gralloc() {}
 };
@@ -127,38 +154,42 @@ public:
 // Abstraction for process pipe helper
 class ProcessPipe {
 public:
-    virtual bool processPipeInit(HostConnectionType connType, renderControl_encoder_context_t *rcEnc) = 0;
+    virtual bool processPipeInit(int stream_handle, HostConnectionType connType, renderControl_encoder_context_t *rcEnc) = 0;
     virtual ~ProcessPipe() {}
 };
 
 struct EGLThreadInfo;
 
+// Rutabaga capsets.
+#define VIRTIO_GPU_CAPSET_NONE 0
+#define VIRTIO_GPU_CAPSET_VIRGL 1
+#define VIRTIO_GPU_CAPSET_VIRGL2 2
+#define VIRTIO_GPU_CAPSET_GFXSTREAM 3
+#define VIRTIO_GPU_CAPSET_VENUS 4
+#define VIRTIO_GPU_CAPSET_CROSS_DOMAIN 5
 
 class HostConnection
 {
 public:
     static HostConnection *get();
-    static HostConnection *getWithThreadInfo(EGLThreadInfo* tInfo);
-    static void exit();
+    static HostConnection *getOrCreate(uint32_t capset_id);
 
-    static std::unique_ptr<HostConnection> createUnique();
+    static HostConnection *getWithThreadInfo(EGLThreadInfo* tInfo,
+                                             uint32_t capset_id = VIRTIO_GPU_CAPSET_NONE);
+    static void exit();
+    static void exitUnclean(); // for testing purposes
+
+    static std::unique_ptr<HostConnection> createUnique(uint32_t capset_id = VIRTIO_GPU_CAPSET_NONE);
     HostConnection(const HostConnection&) = delete;
 
     ~HostConnection();
-
-    HostConnectionType connectionType() const {
-        return m_connectionType;
-    }
 
     GLEncoder *glEncoder();
     GL2Encoder *gl2Encoder();
     goldfish_vk::VkEncoder *vkEncoder();
     ExtendedRCEncoderContext *rcEncoder();
 
-    // Returns rendernode fd, in case the stream is virtio-gpu based.
-    // Otherwise, attempts to create a rendernode fd assuming
-    // virtio-gpu is available.
-    int getOrCreateRendernodeFd();
+    int getRendernodeFd() { return m_rendernodeFd; }
 
     ChecksumCalculator *checksumHelper() { return &m_checksumHelper; }
     Gralloc *grallocHelper() { return m_grallocHelper; }
@@ -185,16 +216,18 @@ public:
 #pragma clang diagnostic pop
 #endif
 
+    bool exitUncleanly; // for testing purposes
+
 private:
     // If the connection failed, |conn| is deleted.
     // Returns NULL if connection failed.
-    static std::unique_ptr<HostConnection> connect();
+    static std::unique_ptr<HostConnection> connect(uint32_t capset_id);
 
     HostConnection();
     static gl_client_context_t  *s_getGLContext();
     static gl2_client_context_t *s_getGL2Context();
 
-    const std::string& queryGLExtensions(ExtendedRCEncoderContext *rcEnc);
+    const std::string& queryHostExtensions(ExtendedRCEncoderContext *rcEnc);
     // setProtocol initilizes GL communication protocol for checksums
     // should be called when m_rcEnc is created
     void setChecksumHelper(ExtendedRCEncoderContext *rcEnc);
@@ -217,30 +250,43 @@ private:
     void queryAndSetVirtioGpuNativeSync(ExtendedRCEncoderContext *rcEnc);
     void queryAndSetVulkanShaderFloat16Int8Support(ExtendedRCEncoderContext *rcEnc);
     void queryAndSetVulkanAsyncQueueSubmitSupport(ExtendedRCEncoderContext *rcEnc);
+    void queryAndSetHostSideTracingSupport(ExtendedRCEncoderContext *rcEnc);
+    void queryAndSetAsyncFrameCommands(ExtendedRCEncoderContext *rcEnc);
+    void queryAndSetVulkanQueueSubmitWithCommandsSupport(ExtendedRCEncoderContext *rcEnc);
+    void queryAndSetVulkanBatchedDescriptorSetUpdateSupport(ExtendedRCEncoderContext *rcEnc);
+    void queryAndSetSyncBufferData(ExtendedRCEncoderContext *rcEnc);
+    void queryAndSetVulkanAsyncQsri(ExtendedRCEncoderContext *rcEnc);
+    void queryAndSetReadColorBufferDma(ExtendedRCEncoderContext *rcEnc);
+    void queryAndSetHWCMultiConfigs(ExtendedRCEncoderContext* rcEnc);
+    void queryAndSetVulkanAuxCommandBufferMemory(ExtendedRCEncoderContext* rcEnc);
+    GLint queryVersion(ExtendedRCEncoderContext* rcEnc);
 
 private:
     HostConnectionType m_connectionType;
     GrallocType m_grallocType;
 
-    std::unique_ptr<IOStream> m_stream;
+    // intrusively refcounted
+    IOStream* m_stream = nullptr;
+
     std::unique_ptr<GLEncoder> m_glEnc;
     std::unique_ptr<GL2Encoder> m_gl2Enc;
-    std::unique_ptr<goldfish_vk::VkEncoder> m_vkEnc;
+
+    // intrusively refcounted
+    goldfish_vk::VkEncoder* m_vkEnc = nullptr;
     std::unique_ptr<ExtendedRCEncoderContext> m_rcEnc;
 
     ChecksumCalculator m_checksumHelper;
     Gralloc* m_grallocHelper = nullptr;
     ProcessPipe* m_processPipe = nullptr;
-    std::string m_glExtensions;
+    std::string m_hostExtensions;
     bool m_grallocOnly;
     bool m_noHostError;
-#ifdef GOLDFISH_VULKAN
+#ifdef GFXSTREAM
     mutable std::mutex m_lock;
 #else
     mutable android::Mutex m_lock;
 #endif
     int m_rendernodeFd;
-    bool m_rendernodeFdOwned;
 };
 
 #endif

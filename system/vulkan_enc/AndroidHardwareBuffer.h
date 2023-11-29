@@ -33,8 +33,8 @@ getAndroidHardwareBufferUsageFromVkUsage(
 
 VkResult getAndroidHardwareBufferPropertiesANDROID(
     Gralloc* grallocHelper,
-    const HostVisibleMemoryVirtualizationInfo* hostMemVirtInfo,
-    VkDevice device,
+    const VkPhysicalDeviceMemoryProperties* memProps,
+    VkDevice,
     const AHardwareBuffer* buffer,
     VkAndroidHardwareBufferPropertiesANDROID* pProperties);
 
