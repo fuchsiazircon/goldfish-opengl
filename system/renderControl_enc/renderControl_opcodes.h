@@ -54,7 +54,26 @@
 #define OP_rcCreateColorBufferWithHandle 					10048
 #define OP_rcCreateBuffer 					10049
 #define OP_rcCloseBuffer 					10050
-#define OP_last 					10051
+#define OP_rcSetColorBufferVulkanMode2 					10051
+#define OP_rcMapGpaToBufferHandle 					10052
+#define OP_rcCreateBuffer2 					10053
+#define OP_rcMapGpaToBufferHandle2 					10054
+#define OP_rcFlushWindowColorBufferAsyncWithFrameNumber 					10055
+#define OP_rcSetTracingForPuid 					10056
+#define OP_rcMakeCurrentAsync 					10057
+#define OP_rcComposeAsync 					10058
+#define OP_rcDestroySyncKHRAsync 					10059
+#define OP_rcComposeWithoutPost 					10060
+#define OP_rcComposeAsyncWithoutPost 					10061
+#define OP_rcCreateDisplayById 					10062
+#define OP_rcSetDisplayPoseDpi 					10063
+#define OP_rcReadColorBufferDMA 					10064
+#define OP_rcGetFBDisplayConfigsCount 					10065
+#define OP_rcGetFBDisplayConfigsParam 					10066
+#define OP_rcGetFBDisplayActiveConfig 					10067
+#define OP_rcSetProcessMetadata 					10068
+#define OP_rcGetHostExtensionsString 					10069
+#define OP_last 					10070
 
 
 #endif
