@@ -17,11 +17,15 @@
 #include <string.h>
 #ifdef VK_USE_PLATFORM_FUCHSIA
 #include <fidl/fuchsia.logger/cpp/wire.h>
-#include <lib/syslog/global.h>
+#include <lib/magma_client/include/lib/magma/magma_logging.h>
+#include <lib/syslog/structured_backend/cpp/fuchsia_syslog.h>
 #include <lib/zx/channel.h>
 #include <lib/zx/socket.h>
 #include <lib/zxio/zxio.h>
 #include <unistd.h>
+#include <zircon/system/public/zircon/process.h>
+
+#include <cstdarg>
 
 #include "TraceProviderFuchsia.h"
 #include "services/service_connector.h"
@@ -746,6 +750,8 @@ class VulkanDevice {
     const bool mHostSupportsGoldfish;
 };
 
+std::optional<zx::socket> gLogSocket;
+
 void VulkanDevice::InitLogger() {
     auto log_socket = ([]() -> std::optional<zx::socket> {
         fidl::ClientEnd<fuchsia_logger::LogSink> channel{
@@ -756,7 +762,7 @@ void VulkanDevice::InitLogger() {
         zx_status_t status = zx::socket::create(ZX_SOCKET_DATAGRAM, &local_socket, &remote_socket);
         if (status != ZX_OK) return std::nullopt;
 
-        auto result = fidl::WireCall(channel)->Connect(std::move(remote_socket));
+        auto result = fidl::WireCall(channel)->ConnectStructured(std::move(remote_socket));
 
         if (!result.ok()) return std::nullopt;
 
@@ -764,14 +770,88 @@ void VulkanDevice::InitLogger() {
     })();
     if (!log_socket) return;
 
-    fx_logger_config_t config = {
-        .min_severity = FX_LOG_INFO,
-        .log_sink_socket = log_socket->release(),
-        .tags = nullptr,
-        .num_tags = 0,
-    };
+    gLogSocket = std::move(log_socket);
+}
 
-    fx_log_reconfigure(&config);
+zx_koid_t GetKoid(zx_handle_t handle) {
+    zx_info_handle_basic_t info;
+    zx_status_t status =
+        zx_object_get_info(handle, ZX_INFO_HANDLE_BASIC, &info, sizeof(info), nullptr, nullptr);
+    return status == ZX_OK ? info.koid : ZX_KOID_INVALID;
+}
+
+thread_local zx_koid_t tls_thread_koid{ZX_KOID_INVALID};
+
+zx_koid_t GetCurrentThreadKoid() {
+    if (unlikely(tls_thread_koid == ZX_KOID_INVALID)) {
+        tls_thread_koid = GetKoid(zx_thread_self());
+    }
+    ZX_DEBUG_ASSERT(tls_thread_koid != ZX_KOID_INVALID);
+    return tls_thread_koid;
+}
+
+static zx_koid_t pid = GetKoid(zx_process_self());
+
+static thread_local zx_koid_t tid = GetCurrentThreadKoid();
+
+cpp17::optional<cpp17::string_view> CStringToStringView(const char* cstr) {
+    if (!cstr) {
+        return cpp17::nullopt;
+    }
+    return cstr;
+}
+
+const char* StripDots(const char* path) {
+    while (strncmp(path, "../", 3) == 0) {
+        path += 3;
+    }
+    return path;
+}
+
+const char* StripPath(const char* path) {
+    auto p = strrchr(path, '/');
+    if (p) {
+        return p + 1;
+    } else {
+        return path;
+    }
+}
+
+const char* StripFile(const char* file, FuchsiaLogSeverity severity) {
+    return severity > FUCHSIA_LOG_INFO ? StripDots(file) : StripPath(file);
+}
+
+extern "C" void goldfish_fuchsia_log(int8_t severity, const char* tag, const char* file, int line,
+                                     const char* format, va_list va) {
+    fuchsia_syslog::LogBuffer buffer;
+    constexpr size_t kFormatStringLength = 1024;
+    char fmt_string[kFormatStringLength];
+    fmt_string[kFormatStringLength - 1] = 0;
+    int n = kFormatStringLength;
+    // Format
+    // Number of bytes written not including null terminator
+    int count = vsnprintf(fmt_string, n, format, va) + 1;
+    if (count < 0) {
+        // No message to write.
+        return;
+    }
+
+    if (count >= n) {
+        // truncated
+        constexpr char kEllipsis[] = "...";
+        constexpr size_t kEllipsisSize = sizeof(kEllipsis);
+        snprintf(fmt_string + kFormatStringLength - 1 - kEllipsisSize, kEllipsisSize, kEllipsis);
+    }
+
+    if (file) {
+        file = StripFile(file, severity);
+    }
+    buffer.BeginRecord(severity, CStringToStringView(file), line, fmt_string, gLogSocket->borrow(),
+                       0, pid, tid);
+    if (tag) {
+        buffer.WriteKeyValue("tag", tag);
+    }
+    buffer.FlushRecord();
 }
 
 void VulkanDevice::InitTraceProvider() {

@@ -3,12 +3,27 @@
 // found in the LICENSE file.
 
 #include <assert.h>
-#include <lib/syslog/global.h>
+#include <lib/syslog/structured_backend/cpp/fuchsia_syslog.h>
 #include <stdio.h>
 #include <stdlib.h>
 
+#include <cstdarg>
+
+extern "C" {
+void goldfish_fuchsia_log(int8_t severity, const char* tag, const char* file, int line,
+                          const char* format, va_list va);
+}
+void goldfish_fuchsia_log_vararg(int8_t severity, const char* tag, const char* file, int line,
+                                 const char* format, ...) {
+    va_list args;
+    va_start(args, format);
+    goldfish_fuchsia_log(severity, tag, file, line, format, args);
+    va_end(args);
+}
+
 void __assert_fail(const char* expr, const char* file, int line, const char* func) {
-    FX_LOGF(ERROR, "goldfish", "Assertion failed: %s (%s: %s: %d)", expr, file, func, line);
+    goldfish_fuchsia_log_vararg(FUCHSIA_LOG_ERROR, "goldfish", file, line,
+                                "Assertion failed: %s (%s: %s: %d)", expr, file, func, line);
     abort();
 }
 
@@ -35,14 +50,15 @@ int fprintf(FILE* stream, const char* format, ...) {
     return 0;
 }
 
-static inline fx_log_severity_t severity(FILE* stream) {
-    return stream == stdout ? FX_LOG_INFO : FX_LOG_ERROR;
+static inline FuchsiaLogSeverity severity(FILE* stream) {
+    return stream == stdout ? FUCHSIA_LOG_INFO : FUCHSIA_LOG_ERROR;
 }
 
 int fputs(const char* s, FILE* stream) {
     assert(stream == stdout || stream == stderr);
     if (stream == stdout || stream == stderr) {
-        _FX_LOG(severity(stream), "goldfish", s);
+        // File is set to nullptr as that information isn't available here.
+        goldfish_fuchsia_log_vararg(severity(stream), "goldfish", nullptr, 0, s);
     }
     return 0;
 }
@@ -50,7 +66,7 @@ int fputs(const char* s, FILE* stream) {
 int vfprintf(FILE* stream, const char* format, va_list ap) {
     assert(stream == stdout || stream == stderr);
     if (stream == stdout || stream == stderr) {
-        _FX_LOGVF(severity(stream), "goldfish", __FILE__, __LINE__, format, ap);
+        goldfish_fuchsia_log(severity(stream), "goldfish", __FILE__, __LINE__, format, ap);
     }
     return 0;
 }
