@@ -13,7 +13,8 @@
 #include <thread>
 
 #if defined(__Fuchsia__)
-#include <lib/syslog/global.h>
+#include <lib/syslog/structured_backend/cpp/fuchsia_syslog.h>
+#include <log/log.h>
 #else
 #include <libgen.h>
 #endif
@@ -53,20 +54,23 @@ int __android_log_print(int priority, const char* tag, const char* file, int lin
     switch (priority) {
         case ANDROID_LOG_VERBOSE:
         case ANDROID_LOG_DEBUG:
-            FX_LOGVF(DEBUG, local_tag, file, line, format, ap);
+            // Debug and verbose logs are intentionally dropped by Goldfish to match
+            // previous behavior.
             break;
         case ANDROID_LOG_WARN:
-            FX_LOGVF(WARNING, local_tag, file, line, format, ap);
+            goldfish_fuchsia_log(FUCHSIA_LOG_WARNING, local_tag, file, line, format, ap);
             break;
         case ANDROID_LOG_ERROR:
-            FX_LOGVF(ERROR, local_tag, file, line, format, ap);
+            goldfish_fuchsia_log(FUCHSIA_LOG_ERROR, local_tag, file, line, format, ap);
             break;
         case ANDROID_LOG_FATAL:
-            FX_LOGVF(FATAL, local_tag, file, line, format, ap);
+            goldfish_fuchsia_log(FUCHSIA_LOG_FATAL, local_tag, file, line, format, ap);
+            // Most repositories choose to panic when getting a FATAL log message.
+            abort();
             break;
         case ANDROID_LOG_INFO:
         default:
-            FX_LOGVF(INFO, local_tag, file, line, format, ap);
+            goldfish_fuchsia_log(FUCHSIA_LOG_INFO, local_tag, file, line, format, ap);
             break;
     }
 #else
@@ -85,7 +89,7 @@ void __android_log_assert(const char* condition, const char* tag, const char* fi
     va_list ap;
     va_start(ap, format);
 #if defined(__Fuchsia__)
-    FX_LOGVF(ERROR, local_tag, file, line, format, ap);
+    goldfish_fuchsia_log(FUCHSIA_LOG_ERROR, local_tag, file, line, format, ap);
 #else
     linux_log_prefix(local_tag, file, line, format, ap);
 #endif
