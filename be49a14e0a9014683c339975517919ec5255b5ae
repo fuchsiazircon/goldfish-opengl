@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85fdf7f9_ed3cbd74",
+        "filename": "fuchsia/port.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2023-11-30T23:59:05Z",
+      "side": 1,
+      "message": "Previously we didn\u0027t enable this. Enabling this would enable ALL verbose and debug logs to be printed all the time. I\u0027m assuming this isn\u0027t desired?",
+      "parentUuid": "17a80833_d565c3bc",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 33
+      },
+      "revId": "be49a14e0a9014683c339975517919ec5255b5ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0615a49a_87b96a2f",
         "filename": "fuchsia/port.cc",
         "patchSetId": 1
