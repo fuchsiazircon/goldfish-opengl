@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57955475_4e34bee1",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2023-12-01T01:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86e34dfd_aba6f9e8",
+      "range": {
+        "startLine": 752,
+        "startChar": 11,
+        "endLine": 752,
+        "endChar": 21
+      },
+      "revId": "e2e26ab0573b5244b9a20cb4746aac3eacac2503",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36587373_3b971ede",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-01T01:21:04Z",
       "side": 1,
       "message": "goldfish_fuchsia_log is intended to be shared with other translation units; can we move it out of the anonymous namespace?\n\nOn the other hand, it looks like \"gLogSocket\" should be within the anonymous namespace.",
+      "range": {
+        "startLine": 813,
+        "startChar": 0,
+        "endLine": 848,
+        "endChar": 1
+      },
+      "revId": "e2e26ab0573b5244b9a20cb4746aac3eacac2503",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "940c18d9_376f9511",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2023-12-01T01:27:40Z",
+      "side": 1,
+      "message": "Because it has \"C\" linkage the namespace should be ignored by the compiler.",
+      "parentUuid": "36587373_3b971ede",
       "range": {
         "startLine": 813,
         "startChar": 0,
