@@ -184,6 +184,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f035e9b_523f8819",
+        "filename": "fuchsia/port.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2023-12-01T01:23:03Z",
+      "side": 1,
+      "message": "Closing this comment; looks like an incomplete draft comment was posted again, causing the comment to be re-opened. Sorry for the noise!",
+      "parentUuid": "053c9f4b_50fe8d95",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 33
+      },
+      "revId": "be49a14e0a9014683c339975517919ec5255b5ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0615a49a_87b96a2f",
