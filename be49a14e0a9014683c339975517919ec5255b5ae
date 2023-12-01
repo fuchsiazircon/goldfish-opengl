@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d8372aa_50307063",
+        "filename": "fuchsia/fuchsia_stdio.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2023-12-01T01:09:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a712a154_9f50734e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "be49a14e0a9014683c339975517919ec5255b5ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17a80833_d565c3bc",
@@ -159,6 +183,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6982c565_7174bd18",
+        "filename": "fuchsia/port.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2023-12-01T01:09:51Z",
+      "side": 1,
+      "message": "Changed to use the #define.",
+      "parentUuid": "0615a49a_87b96a2f",
+      "range": {
+        "startLine": 94,
+        "startChar": 25,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "be49a14e0a9014683c339975517919ec5255b5ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0309e29e_3ceb062c",
@@ -172,6 +220,30 @@
       "writtenOn": "2023-11-30T23:56:02Z",
       "side": 1,
       "message": "Looks like this is not used. Can we delete it (and the magma_client in BUILD.gn)?",
+      "range": {
+        "startLine": 19,
+        "startChar": 41,
+        "endLine": 20,
+        "endChar": 61
+      },
+      "revId": "be49a14e0a9014683c339975517919ec5255b5ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13601b6_5e5a6d7f",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2023-12-01T01:09:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0309e29e_3ceb062c",
       "range": {
         "startLine": 19,
         "startChar": 41,
@@ -205,6 +277,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd62d301_b998005f",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2023-12-01T01:09:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce41a9e4_967878e6",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 753,
+        "endChar": 37
+      },
+      "revId": "be49a14e0a9014683c339975517919ec5255b5ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1139c1b8_5431f8c8",
@@ -218,6 +314,30 @@
       "writtenOn": "2023-11-30T23:56:02Z",
       "side": 1,
       "message": "totw/88 (https://abseil.io/tips/88) prefers assignment syntax when initializing directly with the intended literal value. \n\nCan we use `thread_local zx_koid_t tls_thread_koid \u003d ZX_KOID_INVALID;` here?",
+      "range": {
+        "startLine": 783,
+        "startChar": 23,
+        "endLine": 783,
+        "endChar": 54
+      },
+      "revId": "be49a14e0a9014683c339975517919ec5255b5ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714eaa99_d3df0560",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2023-12-01T01:09:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1139c1b8_5431f8c8",
       "range": {
         "startLine": 783,
         "startChar": 23,
@@ -251,6 +371,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c24ffbd_3e4360d2",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2023-12-01T01:09:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5447e28_64d3339f",
+      "range": {
+        "startLine": 795,
+        "startChar": 36,
+        "endLine": 795,
+        "endChar": 59
+      },
+      "revId": "be49a14e0a9014683c339975517919ec5255b5ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f157915_55c3577f",
@@ -274,6 +418,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98e54d6_cb86342e",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2023-12-01T01:09:51Z",
+      "side": 1,
+      "message": "Added an anonymous namespace.",
+      "parentUuid": "2f157915_55c3577f",
+      "range": {
+        "startLine": 775,
+        "startChar": 0,
+        "endLine": 822,
+        "endChar": 1
+      },
+      "revId": "be49a14e0a9014683c339975517919ec5255b5ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77761831_65b3fe50",
@@ -287,6 +455,30 @@
       "writtenOn": "2023-11-30T23:56:02Z",
       "side": 1,
       "message": "This now requires that `gLogSocket` must be created first (which is initialized in VulkanDevice::InitLogger). We should add this as a precondition for goldfish_fuchsia_log.",
+      "range": {
+        "startLine": 849,
+        "startChar": 78,
+        "endLine": 849,
+        "endChar": 88
+      },
+      "revId": "be49a14e0a9014683c339975517919ec5255b5ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b9c6eb_5c33dfe7",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2023-12-01T01:09:51Z",
+      "side": 1,
+      "message": "Added assert. Note that because logging isn\u0027t initialized yet we can\u0027t print anything as part of the assert, so an abort() is the best we can do.",
+      "parentUuid": "77761831_65b3fe50",
       "range": {
         "startLine": 849,
         "startChar": 78,
