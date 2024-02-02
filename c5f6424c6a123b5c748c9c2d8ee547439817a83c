@@ -46,6 +46,30 @@
       },
       "revId": "c5f6424c6a123b5c748c9c2d8ee547439817a83c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c86cca_e14ff74f",
+        "filename": "fuchsia/port.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 33577
+      },
+      "writtenOn": "2024-02-02T18:27:56Z",
+      "side": 1,
+      "message": "The previous behavior was to drop the logs, so I assumed that was the intent here.",
+      "parentUuid": "f49f8b50_cf683f9e",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 33
+      },
+      "revId": "c5f6424c6a123b5c748c9c2d8ee547439817a83c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ],
   "submitRequirementResults": [
