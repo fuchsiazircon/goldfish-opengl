@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76cc9fb2_d28481a9",
+        "filename": "fuchsia/port.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2024-02-02T18:20:28Z",
+      "side": 1,
+      "message": "Brian, can you clarify this comment - how are these dropped by Goldfish (why not just use FUCHSIA_LOG_DEBUG)?",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 33
+      },
+      "revId": "c5f6424c6a123b5c748c9c2d8ee547439817a83c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
