@@ -718,16 +718,7 @@ class VulkanDevice {
 
     static bool IsAccessible(const char* name) {
         zx_handle_t handle = GetConnectToServiceFunction()(name);
-        if (handle == ZX_HANDLE_INVALID) return false;
-
-        zxio_storage_t io_storage;
-        zx_status_t status = zxio_create(handle, &io_storage);
-        if (status != ZX_OK) return false;
-
-        status = zxio_close(&io_storage.io, /*should_wait=*/true);
-        if (status != ZX_OK) return false;
-
-        return true;
+        return handle != ZX_HANDLE_INVALID;
     }
 
     static VulkanDevice& GetInstance() {
