@@ -719,15 +719,7 @@ class VulkanDevice {
     static bool IsAccessible(const char* name) {
         zx_handle_t handle = GetConnectToServiceFunction()(name);
         if (handle == ZX_HANDLE_INVALID) return false;
-
-        zxio_storage_t io_storage;
-        zx_status_t status = zxio_create(handle, &io_storage);
-        if (status != ZX_OK) return false;
-
-        status = zxio_close(&io_storage.io, /*should_wait=*/true);
-        if (status != ZX_OK) return false;
-
-        return true;
+        return (zx_handle_close(handle) == ZX_OK);
     }
 
     static VulkanDevice& GetInstance() {
@@ -854,13 +846,13 @@ void VulkanDevice::InitTraceProvider() {
     }
 }
 
-extern "C" __attribute__((visibility("default"))) PFN_vkVoidFunction vk_icdGetInstanceProcAddr(
-    VkInstance instance, const char* name) {
+extern "C" __attribute__((visibility("default"))) PFN_vkVoidFunction
+vk_icdGetInstanceProcAddr(VkInstance instance, const char* name) {
     return VulkanDevice::GetInstance().GetInstanceProcAddr(instance, name);
 }
 
-extern "C" __attribute__((visibility("default"))) VkResult vk_icdNegotiateLoaderICDInterfaceVersion(
-    uint32_t* pSupportedVersion) {
+extern "C" __attribute__((visibility("default"))) VkResult
+vk_icdNegotiateLoaderICDInterfaceVersion(uint32_t* pSupportedVersion) {
     *pSupportedVersion = std::min(*pSupportedVersion, 3u);
     return VK_SUCCESS;
 }
@@ -908,13 +900,13 @@ class VulkanDevice {
     }
 };
 
-extern "C" __attribute__((visibility("default"))) PFN_vkVoidFunction vk_icdGetInstanceProcAddr(
-    VkInstance instance, const char* name) {
+extern "C" __attribute__((visibility("default"))) PFN_vkVoidFunction
+vk_icdGetInstanceProcAddr(VkInstance instance, const char* name) {
     return VulkanDevice::GetInstance().GetInstanceProcAddr(instance, name);
 }
 
-extern "C" __attribute__((visibility("default"))) VkResult vk_icdNegotiateLoaderICDInterfaceVersion(
-    uint32_t* pSupportedVersion) {
+extern "C" __attribute__((visibility("default"))) VkResult
+vk_icdNegotiateLoaderICDInterfaceVersion(uint32_t* pSupportedVersion) {
     *pSupportedVersion = std::min(*pSupportedVersion, 3u);
     return VK_SUCCESS;
 }
