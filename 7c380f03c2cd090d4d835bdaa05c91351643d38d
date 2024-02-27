@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c042e670_6a441e07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 18652
+      },
+      "writtenOn": "2024-02-27T19:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a476abc_5c76a443",
+      "range": {
+        "startLine": 15,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "7c380f03c2cd090d4d835bdaa05c91351643d38d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "595319ba_60c1f8d4",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-02-27T19:33:10Z",
       "side": 1,
       "message": "if handle is valid, close it",
+      "revId": "7c380f03c2cd090d4d835bdaa05c91351643d38d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2be017c_79434320",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 18652
+      },
+      "writtenOn": "2024-02-27T19:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "595319ba_60c1f8d4",
       "revId": "7c380f03c2cd090d4d835bdaa05c91351643d38d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
