@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a476abc_5c76a443",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2024-02-27T19:33:10Z",
+      "side": 1,
+      "message": "the Vulkan loader should guarantee that the device exists.",
+      "range": {
+        "startLine": 15,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "7c380f03c2cd090d4d835bdaa05c91351643d38d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595319ba_60c1f8d4",
+        "filename": "system/vulkan/goldfish_vulkan.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2024-02-27T19:33:10Z",
+      "side": 1,
+      "message": "if handle is valid, close it",
+      "revId": "7c380f03c2cd090d4d835bdaa05c91351643d38d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
