@@ -1525,6 +1525,16 @@ public:
             if (memoryReportFeaturesEXT) {
                 memoryReportFeaturesEXT->deviceMemoryReport = VK_TRUE;
             }
+
+#if __Fuchsia__
+            // TODO(https://fxbug.dev/​330767177): Support timeline semaphore on
+            // Fuchsia and remove this override.
+            VkPhysicalDeviceVulkan12Features* vulkan12Features =
+                vk_find_struct<VkPhysicalDeviceVulkan12Features>(pFeatures);
+            if (vulkan12Features) {
+                vulkan12Features->timelineSemaphore = VK_FALSE;
+            }
+#endif  // Fuchsia
         }
     }
 

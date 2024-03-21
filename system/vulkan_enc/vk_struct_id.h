@@ -15,7 +15,9 @@
 #pragma once
 
 #include <vulkan/vulkan.h>
+
 #include "goldfish_vk_private_defs.h"
+#include "vulkan/vulkan_core.h"
 #include "vulkan_gfxstream.h"
 
 template <class T> struct vk_get_vk_struct_id;
@@ -71,5 +73,9 @@ REGISTER_VK_STRUCT_ID(VkPhysicalDeviceProperties2, VK_STRUCTURE_TYPE_PHYSICAL_DE
 REGISTER_VK_STRUCT_ID(VkPhysicalDeviceDeviceMemoryReportFeaturesEXT, VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEVICE_MEMORY_REPORT_FEATURES_EXT);
 REGISTER_VK_STRUCT_ID(VkMemoryAllocateFlagsInfo, VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_FLAGS_INFO);
 REGISTER_VK_STRUCT_ID(VkMemoryOpaqueCaptureAddressAllocateInfo, VK_STRUCTURE_TYPE_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO);
+
+#ifdef VK_VERSION_1_2
+REGISTER_VK_STRUCT_ID(VkPhysicalDeviceVulkan12Features, VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES);
+#endif  // VK_VERSION_1_2
 
 #undef REGISTER_VK_STRUCT_ID
