@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc941fed_3bf64097",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2024-03-22T18:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38e9590f_b90120bf",
+      "revId": "d72932f771a06b71963a59031c3156e537cd0c9e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2294b09_64eedc58",
@@ -35,6 +53,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ecb422_40a231b7",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2024-03-22T18:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2294b09_64eedc58",
+      "revId": "d72932f771a06b71963a59031c3156e537cd0c9e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e88437e0_2ab22507",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-03-22T17:14:26Z",
       "side": 1,
       "message": "Remove this include",
+      "revId": "d72932f771a06b71963a59031c3156e537cd0c9e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a1ee96_e2d30c2f",
+        "filename": "system/vulkan_enc/vk_struct_id.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2024-03-22T18:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e88437e0_2ab22507",
       "revId": "d72932f771a06b71963a59031c3156e537cd0c9e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
