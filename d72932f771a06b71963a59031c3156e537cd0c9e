@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e9590f_b90120bf",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2024-03-22T17:14:26Z",
+      "side": 1,
+      "message": "Remove the VK_KHR_timeline_semaphore extension string on Fuchsia as well.",
+      "revId": "d72932f771a06b71963a59031c3156e537cd0c9e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2294b09_64eedc58",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2024-03-22T17:14:26Z",
+      "side": 1,
+      "message": "Do the same thing with VkPhysicalDeviceTimelineSemaphoreFeatures",
+      "revId": "d72932f771a06b71963a59031c3156e537cd0c9e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88437e0_2ab22507",
+        "filename": "system/vulkan_enc/vk_struct_id.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2024-03-22T17:14:26Z",
+      "side": 1,
+      "message": "Remove this include",
+      "revId": "d72932f771a06b71963a59031c3156e537cd0c9e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
