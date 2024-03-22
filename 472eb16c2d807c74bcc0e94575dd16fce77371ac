@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "930c7339_cbae6703",
+        "filename": "system/vulkan_enc/vk_struct_id.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2024-03-22T18:32:02Z",
+      "side": 1,
+      "message": "Remove this again.",
+      "revId": "472eb16c2d807c74bcc0e94575dd16fce77371ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
