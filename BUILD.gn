@@ -187,7 +187,7 @@ shared_library("libvulkan_goldfish") {
     deps = [
       "//sdk/fidl/fuchsia.hardware.goldfish:fuchsia.hardware.goldfish_cpp",
       "//sdk/fidl/fuchsia.logger:fuchsia.logger_cpp",
-      "//sdk/fidl/fuchsia.sysmem:fuchsia.sysmem_cpp",
+      "//sdk/fidl/fuchsia.sysmem2:fuchsia.sysmem2_cpp",
       "//sdk/lib/syslog/structured_backend",
       "//src/zircon/lib/zircon",
       "//zircon/system/ulib/async:async-cpp",
@@ -196,6 +196,8 @@ shared_library("libvulkan_goldfish") {
       "//zircon/system/ulib/trace-provider:trace-provider-with-static-engine",
       "//zircon/system/ulib/zx",
       "//zircon/system/ulib/zxio",
+      "//zircon/system/ulib/sysmem-version",
+      "//src/devices/bind/fuchsia.goldfish.platform.sysmem.heap:fuchsia.goldfish.platform.sysmem.heap_cpp",
     ]
 
     # Vulkan ICDs on Fuchsia are only allowed to depend on (parts of) libc
