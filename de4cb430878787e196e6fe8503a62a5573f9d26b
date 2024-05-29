@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25661816_9f5f9f4e",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 18051
+      },
+      "writtenOn": "2024-05-29T16:24:59Z",
+      "side": 1,
+      "message": "Goldfish is loaded into other processes that may not have been updated to have sysmem2 correctly routed. We should use fuchsia.sysmem.Allocator and ConnectToSysmem2Allocator",
+      "fixSuggestions": [
+        {
+          "fixId": "81ab66ed_1ec45fd3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "system/vulkan_enc/ResourceTracker.cpp",
+              "range": {
+                "startLine": 936,
+                "startChar": 0,
+                "endLine": 937,
+                "endChar": 0
+              },
+              "replacement": "                zx::channel(GetConnectToServiceFunction()(\"/svc/fuchsia.sysmem.Allocator\"))};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "de4cb430878787e196e6fe8503a62a5573f9d26b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
