@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6a90c9_e4453163",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 20530
+      },
+      "writtenOn": "2024-05-30T07:01:37Z",
+      "side": 1,
+      "message": "This abort() is new vs. main. This is here because at main it\u0027ll just ZX_ASSERT(is_valid()) in fidl::WireSyncClient() constructor anwyay, so may as well abort() closer to the problem.",
+      "range": {
+        "startLine": 964,
+        "startChar": 20,
+        "endLine": 964,
+        "endChar": 25
+      },
+      "revId": "7c3259f286fcd8a72acb6c401a00935f6ea0fe34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
