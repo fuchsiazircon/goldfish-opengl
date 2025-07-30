@@ -13,7 +13,7 @@
 #include <thread>
 
 #if defined(__Fuchsia__)
-#include <lib/syslog/structured_backend/cpp/fuchsia_syslog.h>
+#include <lib/syslog/structured_backend/fuchsia_syslog.h>
 #include <log/log.h>
 #else
 #include <libgen.h>
