@@ -194,6 +194,7 @@ shared_library("libvulkan_goldfish") {
       "//src/devices/bind/fuchsia.goldfish.platform.sysmem.heap:fuchsia.goldfish.platform.sysmem.heap_cpp",
       "//src/zircon/lib/zircon",
       "//third_party/Vulkan-Headers:vulkan_headers",
+      "//zircon/system/ulib/fbl",
       "//zircon/system/ulib/sysmem-version",
       "//zircon/system/ulib/trace:trace-with-static-engine",
       "//zircon/system/ulib/trace-provider:trace-provider-with-static-engine",
