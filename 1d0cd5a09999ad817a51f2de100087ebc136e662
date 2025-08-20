@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10df61d_4281eba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47319
+      },
+      "writtenOn": "2025-08-20T05:06:07Z",
+      "side": 1,
+      "message": "https://fxrev.dev/1348804 has CQ for this.",
+      "revId": "1d0cd5a09999ad817a51f2de100087ebc136e662",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
