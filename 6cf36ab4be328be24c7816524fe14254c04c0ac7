@@ -53,6 +53,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0d4ca8_f137c706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2025-09-26T21:25:19Z",
+      "side": 1,
+      "message": "Updated the commit message.  All accesses to the map data structures must be threadsafe.\n\nGemini and I tried adding the thread safety annotations to the custom lock classes in AndroidLock.h, and we couldn\u0027t get it to compile, so I gave up.\n\n@gurchetansingh@google.com is this something we should upstream and if so, where?",
+      "parentUuid": "a2a2bfa1_99e428bb",
+      "revId": "6cf36ab4be328be24c7816524fe14254c04c0ac7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d729bc04_2de45852",
