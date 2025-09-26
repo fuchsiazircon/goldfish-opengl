@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83f856a_aa57b5e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 33101
+      },
+      "writtenOn": "2025-09-26T16:45:38Z",
+      "side": 1,
+      "message": "This is my first time in the goldfish repo. I am pretty sure this has an android upstream, is this an issue that also exists in android and we would want to upstream?\n\nIs there a place we can point to in the Vulkan spec that says that these areas need to be synchronized?\n\nIt looks like access to `info_VkDeviceMemory` is being synchronized, is that true and can we add it in the commit message?\n\nIs it possible to add locking annotations so the compiler can catch places where we accessing `info_VkDeviceMemory` without locking?",
+      "revId": "6cf36ab4be328be24c7816524fe14254c04c0ac7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
