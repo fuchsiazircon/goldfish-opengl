@@ -16,6 +16,64 @@
       "message": "This is my first time in the goldfish repo. I am pretty sure this has an android upstream, is this an issue that also exists in android and we would want to upstream?\n\nIs there a place we can point to in the Vulkan spec that says that these areas need to be synchronized?\n\nIt looks like access to `info_VkDeviceMemory` is being synchronized, is that true and can we add it in the commit message?\n\nIs it possible to add locking annotations so the compiler can catch places where we accessing `info_VkDeviceMemory` without locking?",
       "revId": "6cf36ab4be328be24c7816524fe14254c04c0ac7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a53c22f_76f8b82b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-09-26T17:56:21Z",
+      "side": 1,
+      "message": "LGTM % comments. @msandy@google.com could you please help upstream this change?",
+      "revId": "6cf36ab4be328be24c7816524fe14254c04c0ac7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a2bfa1_99e428bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-09-26T17:56:21Z",
+      "side": 1,
+      "message": "I think this is a race within the implementation that caused unexpected behavior. synchronization is not specifically required in the spec if I recall correctly.\n\nOur goldfish-opengl implementation has frozen for quite a while; the current upstream now lives in Mesa: \n\nhttps://gitlab.freedesktop.org/mesa/mesa/-/tree/main/src/gfxstream/guest/vulkan_enc\n\n@msandy@google.com might be more familiar with the upstream procedure.",
+      "parentUuid": "d83f856a_aa57b5e4",
+      "revId": "6cf36ab4be328be24c7816524fe14254c04c0ac7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d729bc04_2de45852",
+        "filename": "system/vulkan_enc/ResourceTracker.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7047,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-09-26T17:56:21Z",
+      "side": 1,
+      "message": "the function signature mentioned \u0027Locked\u0027. Do we need this lock?\n\nAlso this code shouldn\u0027t be run on Fuchsia at all.",
+      "range": {
+        "startLine": 7047,
+        "startChar": 8,
+        "endLine": 7047,
+        "endChar": 44
+      },
+      "revId": "6cf36ab4be328be24c7816524fe14254c04c0ac7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
