@@ -59,10 +59,8 @@ private:
     size_t m_read;
     size_t m_readLeft;
 #ifdef __Fuchsia__
-    std::unique_ptr<::fidl::WireSyncClient<fuchsia_hardware_goldfish::PipeDevice>>
-        m_device;
-    ::fidl::WireSyncClient<fuchsia_hardware_goldfish::Pipe>
-        m_pipe;
+    ::fidl::WireSyncClient<fuchsia_hardware_goldfish::Controller> m_device;
+    ::fidl::WireSyncClient<fuchsia_hardware_goldfish::Pipe> m_pipe;
     zx::event m_event;
     zx::vmo m_vmo;
 #endif

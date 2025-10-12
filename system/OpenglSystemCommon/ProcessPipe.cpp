@@ -84,31 +84,15 @@ static void processPipeInitOnce() {
         return;
     }
     fidl::WireSyncClient controller(std::move(controller_channel));
-    zx::result pipe_device_ends =
-        fidl::CreateEndpoints<fuchsia_hardware_goldfish::PipeDevice>();
-    if (pipe_device_ends.is_error()) {
-        ALOGE("%s: zx_channel_create failed: %s", __FUNCTION__, pipe_device_ends.status_string());
+
+    auto [pipe_client, pipe_server] = fidl::Endpoints<::fuchsia_hardware_goldfish::Pipe>::Create();
+    fidl::Status connect_result = controller->Connect(std::move(pipe_server));
+    if (!connect_result.ok()) {
+        ALOGE("%s: failed to open session: %s", __FUNCTION__, connect_result.status_string());
         return;
     }
 
-    if (fidl::Status result = controller->OpenSession(std::move(pipe_device_ends->server));
-        !result.ok()) {
-        ALOGE("%s: failed to open session: %s", __FUNCTION__, result.status_string());
-        return;
-    }
-
-    fidl::WireSyncClient device(std::move(pipe_device_ends->client));
-
-    auto pipe_ends =
-        fidl::CreateEndpoints<::fuchsia_hardware_goldfish::Pipe>();
-    if (!pipe_ends.is_ok()) {
-        ALOGE("%s: zx_channel_create failed: %d", __FUNCTION__, pipe_ends.status_value());
-        return;
-    }
-
-    fidl::WireSyncClient pipe(std::move(pipe_ends->client));
-    device->OpenPipe(std::move(pipe_ends->server));
-
+    fidl::WireSyncClient pipe(std::move(pipe_client));
     zx::vmo vmo;
     {
         auto result = pipe->GetBuffer();
@@ -158,7 +142,7 @@ static void processPipeInitOnce() {
         ALOGE("%s: failed read per-process ID: %d", __FUNCTION__, status);
         return;
     }
-    sProcDevice = device.TakeClientEnd().TakeChannel().release();
+    sProcDevice = controller.TakeClientEnd().TakeChannel().release();
     sProcPipe = pipe.TakeClientEnd().TakeChannel().release();
 }
 #else // __Fuchsia__

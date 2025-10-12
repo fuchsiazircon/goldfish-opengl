@@ -56,7 +56,7 @@ QemuPipeStream::QemuPipeStream(QEMU_PIPE_HANDLE sock, size_t bufSize) :
 
 QemuPipeStream::~QemuPipeStream()
 {
-    if (m_device) {
+    if (m_device.is_valid()) {
         flush();
     }
     if (m_buf) {
@@ -79,34 +79,18 @@ int QemuPipeStream::connect(void)
               __FUNCTION__);
         return -1;
     }
-    fidl::WireSyncClient controller(std::move(controller_channel));
-    zx::result pipe_device_ends =
-        fidl::CreateEndpoints<fuchsia_hardware_goldfish::PipeDevice>();
-    if (pipe_device_ends.is_error()) {
-        ALOGE("%s: zx_channel_create failed: %s", __FUNCTION__, pipe_device_ends.status_string());
+    m_device =
+        fidl::WireSyncClient<fuchsia_hardware_goldfish::Controller>(std::move(controller_channel));
+
+    auto [pipe_client, pipe_server] = fidl::Endpoints<::fuchsia_hardware_goldfish::Pipe>::Create();
+
+    fidl::Status connect_result = m_device->Connect(std::move(pipe_server));
+    if (!connect_result.ok()) {
+        ALOGE("%s: failed to open session: %s", __FUNCTION__, connect_result.status_string());
         return -1;
     }
 
-    if (fidl::Status result = controller->OpenSession(std::move(pipe_device_ends->server));
-        !result.ok()) {
-        ALOGE("%s: failed to open session: %s", __FUNCTION__, result.status_string());
-        return -1;
-    }
-
-    m_device = std::make_unique<
-        fidl::WireSyncClient<fuchsia_hardware_goldfish::PipeDevice>>(
-        std::move(pipe_device_ends->client));
-
-    auto pipe_ends =
-        fidl::CreateEndpoints<::fuchsia_hardware_goldfish::Pipe>();
-    if (!pipe_ends.is_ok()) {
-        ALOGE("zx::channel::create failed: %d", pipe_ends.status_value());
-        return ZX_HANDLE_INVALID;
-    }
-    (*m_device)->OpenPipe(std::move(pipe_ends->server));
-    m_pipe =
-        fidl::WireSyncClient<fuchsia_hardware_goldfish::Pipe>(
-            std::move(pipe_ends->client));
+    m_pipe = fidl::WireSyncClient<fuchsia_hardware_goldfish::Pipe>(std::move(pipe_client));
 
     zx::event event;
     zx_status_t status = zx::event::create(0, &event);
@@ -244,7 +228,7 @@ const unsigned char *QemuPipeStream::readFully(void *buf, size_t len)
 
 const unsigned char *QemuPipeStream::commitBufferAndReadFully(size_t size, void *buf, size_t len)
 {
-    if (!m_device)
+    if (!m_device.is_valid())
         return nullptr;
 
     if (!buf) {
