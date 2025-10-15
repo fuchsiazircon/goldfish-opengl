@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478af0f7_563ff047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44716
+      },
+      "writtenOn": "2025-10-15T20:59:29Z",
+      "side": 1,
+      "message": "btw you might want to hold on rolling this change until fxr/1393333 lands (hopefully very soon).",
+      "revId": "7727d85d95e06d6927f01ca3603192f71c37c52a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
